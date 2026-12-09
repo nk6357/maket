@@ -864,7 +864,80 @@ dialog::backdrop { background: #080707bc; backdrop-filter: blur(7px); }
   .reveal-pending { opacity: 1; translate: none; }
 }
 </style>
-<meta content="studio-13" name="leadgen-template"/></head>
+<style>:root { --leadgen-header-height: 85px; }
+
+.hero {
+  color: var(--text);
+  background: var(--page);
+}
+
+.hero-inner {
+  min-height: calc(100vh - var(--leadgen-header-height));
+  min-height: calc(100dvh - var(--leadgen-header-height));
+}
+
+.hero-content {
+  padding-block: clamp(20px, 8vh, 84px) clamp(18px, 5vh, 54px);
+}
+
+.hero h1 { overflow-wrap: anywhere; }
+
+.hero-image {
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  margin: auto;
+  object-fit: contain;
+  object-position: center;
+  mask-image:
+    linear-gradient(to right, transparent, black 18%, black 82%, transparent),
+    linear-gradient(to bottom, transparent, black 14%, black 77%, transparent);
+  mask-composite: intersect;
+}
+
+.hero-shade {
+  background:
+    linear-gradient(90deg, var(--page), color-mix(in srgb, var(--page) 80%, transparent) 23%, transparent 76%),
+    linear-gradient(0deg, var(--page) 3%, transparent 49%);
+}
+
+.hero .eyebrow,
+.hero-description,
+.hero-rating { color: var(--text); }
+.hero-rating strong { color: var(--text); }
+.hero .signal { background: var(--accent); }
+.hero-point,
+.hero-star { color: var(--accent); }
+.hero-footer { border-top-color: var(--line); }
+.hero .button-hero {
+  color: var(--text);
+  background: color-mix(in srgb, var(--page) 78%, transparent);
+  border-color: var(--line);
+}
+.hero .button-hero:hover { background: var(--panel); }
+[data-theme="light"] .hero h1 {
+  text-shadow: 0 0 12px color-mix(in srgb, var(--page) 80%, transparent);
+}
+
+.hero-inner > .hero-actions {
+  margin-block: 0 clamp(12px, 2.4vh, 23px);
+}
+
+@media (max-width: 820px) {
+  :root { --leadgen-header-height: 67px; }
+}
+
+@media (max-width: 760px) {
+  .hero-shade {
+    background:
+      linear-gradient(0deg, var(--page) 6%, color-mix(in srgb, var(--page) 80%, transparent) 30%, transparent 84%),
+      linear-gradient(90deg, color-mix(in srgb, var(--page) 58%, transparent), transparent 88%);
+  }
+  .hero-inner > .hero-actions .button-primary { display: inline-flex; }
+}
+</style><meta content="studio-13" name="leadgen-template"/></head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
 <header class="site-header" id="top">
@@ -892,12 +965,11 @@ dialog::backdrop { background: #080707bc; backdrop-filter: blur(7px); }
 <p class="eyebrow"><span class="signal"></span> Уфа · Фёдоровская ул., 12Г, Уфа этаж 1</p>
 <h1 id="hero-title">Детейлинг<span class="hero-point">.</span></h1>
 <p class="hero-description">Услуги и контакты</p>
+</div>
 <div class="hero-actions">
 <a class="button button-primary calc-cta" href="#services">Рассчитать стоимость <span aria-hidden="true">↗</span></a>
 <a class="button button-hero" href="#works">Смотреть работы <span aria-hidden="true">↓</span></a>
-</div>
-</div>
-<div class="hero-footer">
+</div><div class="hero-footer">
 <a class="hero-rating" href="#reviews"><span aria-hidden="true" class="hero-star">★</span><strong>4,3</strong><span>Оценок: 8 оценок</span></a>
 <a class="hero-location" href="#contacts">Как нас найти <span aria-hidden="true">↗</span></a>
 </div>
@@ -990,13 +1062,12 @@ dialog::backdrop { background: #080707bc; backdrop-filter: blur(7px); }
 <a href="#top">Наверх <span aria-hidden="true">↑</span></a>
 </div>
 </footer>
-<a class="button button-primary calc-cta mobile-cta" href="#services">Рассчитать стоимость <span aria-hidden="true">↗</span></a>
-<button aria-controls="accent-picker" aria-expanded="true" aria-label="Цвет сайта — выбрать акцент" class="icon-button palette-toggle" type="button"><span aria-hidden="true" class="color-wheel"></span><span>Цвет сайта</span></button>
-<button aria-controls="assistant" aria-expanded="true" aria-label="Свернуть чат с консультантом" class="button button-primary chat-toggle" id="chat-toggle" title="Онлайн-консультант" type="button">
+<button aria-controls="accent-picker" aria-expanded="false" aria-label="Цвет сайта — выбрать акцент" class="icon-button palette-toggle" type="button"><span aria-hidden="true" class="color-wheel"></span><span>Цвет сайта</span></button>
+<button aria-controls="assistant" aria-expanded="false" aria-label="Открыть чат с консультантом" class="button button-primary chat-toggle" id="chat-toggle" title="Онлайн-консультант" type="button">
 <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 3v-4a2 2 0 0 1-1-2V6a2 2 0 0 1 2-2Z"></path><path d="M7.5 9h9m-9 4h6"></path></svg>
 </button>
 <div class="floating-panels">
-<section aria-labelledby="accent-title" class="accent-picker" id="accent-picker">
+<section aria-labelledby="accent-title" class="accent-picker" hidden="" id="accent-picker">
 <fieldset>
 <legend id="accent-title">Акцентный цвет</legend>
 <button aria-label="Свернуть палитру" class="icon-button close-button accent-close" type="button">×</button>
@@ -1015,7 +1086,7 @@ dialog::backdrop { background: #080707bc; backdrop-filter: blur(7px); }
 </div>
 </fieldset>
 </section>
-<section aria-labelledby="assistant-title" class="assistant" id="assistant">
+<section aria-labelledby="assistant-title" class="assistant" hidden="" id="assistant">
 <div class="assistant-header">
 <span aria-hidden="true" class="brand-mark">Д</span>
 <h2 id="assistant-title">Онлайн-консультант</h2>
@@ -1074,6 +1145,13 @@ dialog::backdrop { background: #080707bc; backdrop-filter: blur(7px); }
 </dialog>
 <script>
     const root = document.documentElement;
+    const header = document.querySelector('.site-header');
+    function updateHeaderHeight() {
+      root.style.setProperty('--leadgen-header-height', header.getBoundingClientRect().height + 'px');
+    }
+    updateHeaderHeight();
+    if ('ResizeObserver' in window) new ResizeObserver(updateHeaderHeight).observe(header);
+    else window.addEventListener('resize', updateHeaderHeight);
     const themeButton = document.querySelector('.theme-toggle');
     const themeColor = document.querySelector('meta[name="theme-color"]');
 

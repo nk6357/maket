@@ -864,7 +864,63 @@ dialog::backdrop { background: #080707bc; backdrop-filter: blur(7px); }
   .reveal-pending { opacity: 1; translate: none; }
 }
 </style>
-<meta content="studio-13" name="leadgen-template"/></head>
+<style>.hero {
+  color: var(--text);
+  background: var(--page);
+}
+
+.hero-image {
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  margin: auto;
+  object-fit: contain;
+  object-position: center;
+  mask-image:
+    linear-gradient(to right, transparent, black 18%, black 82%, transparent),
+    linear-gradient(to bottom, transparent, black 14%, black 77%, transparent);
+  mask-composite: intersect;
+}
+
+.hero-shade {
+  background:
+    linear-gradient(90deg, var(--page), color-mix(in srgb, var(--page) 80%, transparent) 23%, transparent 76%),
+    linear-gradient(0deg, var(--page) 3%, transparent 49%);
+}
+
+.hero .eyebrow,
+.hero-description,
+.hero-rating { color: var(--text); }
+.hero-rating strong { color: var(--text); }
+.hero .signal { background: var(--accent); }
+.hero-point,
+.hero-star { color: var(--accent); }
+.hero-footer { border-top-color: var(--line); }
+.hero .button-hero {
+  color: var(--text);
+  background: color-mix(in srgb, var(--page) 78%, transparent);
+  border-color: var(--line);
+}
+.hero .button-hero:hover { background: var(--panel); }
+[data-theme="light"] .hero h1 {
+  text-shadow: 0 0 12px color-mix(in srgb, var(--page) 80%, transparent);
+}
+
+.hero-inner > .hero-actions {
+  margin-block: 0 clamp(12px, 2.4vh, 23px);
+}
+
+@media (max-width: 760px) {
+  .hero-shade {
+    background:
+      linear-gradient(0deg, var(--page) 6%, color-mix(in srgb, var(--page) 80%, transparent) 30%, transparent 84%),
+      linear-gradient(90deg, color-mix(in srgb, var(--page) 58%, transparent), transparent 88%);
+  }
+  .hero-inner > .hero-actions .button-primary { display: inline-flex; }
+}
+</style><meta content="studio-13" name="leadgen-template"/></head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
 <header class="site-header" id="top">
@@ -892,12 +948,11 @@ dialog::backdrop { background: #080707bc; backdrop-filter: blur(7px); }
 <p class="eyebrow"><span class="signal"></span> Уфа · бул. Тухвата Янаби, 34/1А, Уфа</p>
 <h1 id="hero-title">М500 Автосервис<span class="hero-point">.</span></h1>
 <p class="hero-description">Услуги и контакты</p>
+</div>
 <div class="hero-actions">
 <a class="button button-primary calc-cta" href="#services">Рассчитать стоимость <span aria-hidden="true">↗</span></a>
 <a class="button button-hero" href="#works">Смотреть работы <span aria-hidden="true">↓</span></a>
-</div>
-</div>
-<div class="hero-footer">
+</div><div class="hero-footer">
 <a class="hero-rating" href="#reviews"><span aria-hidden="true" class="hero-star">★</span><strong>5,0</strong><span>Оценок: 29 оценок</span></a>
 <a class="hero-location" href="#contacts">Как нас найти <span aria-hidden="true">↗</span></a>
 </div>
@@ -990,7 +1045,6 @@ dialog::backdrop { background: #080707bc; backdrop-filter: blur(7px); }
 <a href="#top">Наверх <span aria-hidden="true">↑</span></a>
 </div>
 </footer>
-<a class="button button-primary calc-cta mobile-cta" href="#services">Рассчитать стоимость <span aria-hidden="true">↗</span></a>
 <button aria-controls="accent-picker" aria-expanded="true" aria-label="Цвет сайта — выбрать акцент" class="icon-button palette-toggle" type="button"><span aria-hidden="true" class="color-wheel"></span><span>Цвет сайта</span></button>
 <button aria-controls="assistant" aria-expanded="true" aria-label="Свернуть чат с консультантом" class="button button-primary chat-toggle" id="chat-toggle" title="Онлайн-консультант" type="button">
 <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 3v-4a2 2 0 0 1-1-2V6a2 2 0 0 1 2-2Z"></path><path d="M7.5 9h9m-9 4h6"></path></svg>

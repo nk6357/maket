@@ -937,6 +937,35 @@ dialog::backdrop { background: #080707bc; backdrop-filter: blur(7px); }
   }
   .hero-inner > .hero-actions .button-primary { display: inline-flex; }
 }
+</style><style>.wrap {
+  width: calc(100% - var(--gutter) * 2);
+}
+
+.header-inner > .brand,
+.footer-inner > .brand { min-width: 0; }
+.brand-mark { flex: none; }
+.brand-name { overflow-wrap: anywhere; }
+.header-actions { flex: none; }
+.service-title,
+.review blockquote,
+.contact-copy { overflow-wrap: anywhere; }
+
+@media (min-width: 821px) {
+  :root { --gutter: clamp(24px, 2.8vw, 72px); }
+
+  .header-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
+    gap: clamp(14px, 2vw, 32px);
+  }
+
+  .header-inner > .brand { justify-self: start; }
+  .header-actions { justify-self: end; }
+  .desktop-nav { gap: clamp(20px, 3.2vw, 72px); }
+  .hero-footer, .footer-inner { padding-inline: 0; }
+  .gallery { grid-template-rows: repeat(2, clamp(184px, 17vw, 430px)); }
+  .contact-photo { max-height: clamp(350px, 28vw, 560px); }
+}
 </style><meta content="studio-13" name="leadgen-template"/></head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
